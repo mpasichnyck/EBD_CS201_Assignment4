@@ -20,3 +20,9 @@ for row in json_data:
 for row in csv_data:
     tariff=json_data[row["region"]]
     row["net_profit"]=row["revenue"]-(row["revenue"]*(tariff/100))
+with open("new_files/cleaned_sales_updated.csv", "w", newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=['transaction_id','date','region','product_category','quantity','revenue', 'net_profit'])
+    writer.writeheader()
+    writer.writerows(csv_data)
+
+
