@@ -35,8 +35,8 @@ for i in csv_data:
         if i["product_category"] == j:
             net_profits[j]+=i["net_profit"]
             net_profits[j]=round(net_profits[j],2)
-average_profits={}
 average_profit=sum(net_profits.values())/len(net_profits)
-print(average_profits)
+net_profit_new={key: value for key, value in net_profits.items() if value>average_profit}
+print(net_profit_new)
 
 
