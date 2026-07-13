@@ -24,5 +24,16 @@ with open("new_files/cleaned_sales_updated.csv", "w", newline="") as file:
     writer = csv.DictWriter(file, fieldnames=['transaction_id','date','region','product_category','quantity','revenue', 'net_profit'])
     writer.writeheader()
     writer.writerows(csv_data)
+net_profits={}
+for i in csv_data:
+    if i["product_category"] in net_profits:
+        continue
+    else:
+        net_profits[i["product_category"]]=0
+for i in csv_data:
+    for j in net_profits:
+        if i["product_category"] == j:
+            net_profits[j]+=i["net_profit"]
+            net_profits[j]=round(net_profits[j],2)
 
 
