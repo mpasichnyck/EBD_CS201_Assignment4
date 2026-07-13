@@ -17,3 +17,6 @@ for row in json_data:
     if json_data[row]=="N/A":
         json_data[row]=0
     json_data[row] = float(json_data[row])
+for row in csv_data:
+    tariff=json_data[row["region"]]
+    row["net_profit"]=row["revenue"]-(row["revenue"]*(tariff/100))
