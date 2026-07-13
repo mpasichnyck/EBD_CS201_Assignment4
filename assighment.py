@@ -35,5 +35,25 @@ for i in csv_data:
         if i["product_category"] == j:
             net_profits[j]+=i["net_profit"]
             net_profits[j]=round(net_profits[j],2)
+average_profits={}
+print(net_profits)
+for i in csv_data:
+    if i["product_category"] in average_profits:
+        continue
+    else:
+        average_profits[i["product_category"]]={"revenue": 0, "amount": 0, "average_profit": 0}
+for profit in net_profits:
+    for revenue in average_profits:
+        if profit==revenue:
+            average_profits[profit]["revenue"]+=net_profits[profit]
+for category in csv_data:
+    for amount in average_profits:
+        if category["product_category"]==amount:
+            average_profits[amount]["amount"]+=1
+for category in average_profits:
+    average_profits[category]["average_profit"]=round(average_profits[category]["revenue"]/average_profits[category]["amount"], 2)
+
+
+
 
 
