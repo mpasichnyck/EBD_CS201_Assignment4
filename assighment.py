@@ -37,6 +37,5 @@ for i in csv_data:
             net_profits[j]=round(net_profits[j],2)
 average_profit=sum(net_profits.values())/len(net_profits)
 net_profit_new={key: value for key, value in net_profits.items() if value>average_profit}
-print(net_profit_new)
-
+sorted_net_profits=dict(sorted(net_profit_new.items(), key=lambda x: x[1], reverse=True))
 
