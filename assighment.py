@@ -1,5 +1,6 @@
 import csv
 import json
+import pandas as pd
 csv_data=[]
 json_data={}
 with open("global_sales.csv", "r") as file:
@@ -40,5 +41,6 @@ net_profit_new={key: value for key, value in net_profits.items() if value>averag
 sorted_net_profits=dict(sorted(net_profit_new.items(), key=lambda x: x[1], reverse=True))
 with open("new_files/top_categories.json", "w", newline="") as file:
     json.dump(sorted_net_profits, file, indent=4)
-
+df = pd.DataFrame(sorted_net_profits.items(),columns=["product_category", "net_profit"])
+print(df)
 
