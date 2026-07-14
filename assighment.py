@@ -43,4 +43,18 @@ with open("new_files/top_categories.json", "w", newline="") as file:
     json.dump(sorted_net_profits, file, indent=4)
 df = pd.DataFrame(sorted_net_profits.items(),columns=["product_category", "net_profit"])
 print(df)
+import matplotlib.pyplot as plt
 
+plt.figure(figsize=(8, 5))
+
+plt.bar(net_profit_new.keys(), net_profit_new.values())
+
+plt.title("Top Product Categories by Net Profit")
+plt.xlabel("Product Category")
+plt.ylabel("Net Profit")
+
+plt.xticks(rotation=45)
+plt.grid(axis="y", linestyle="--", alpha=0.5)
+
+plt.tight_layout()
+plt.show()
