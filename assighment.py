@@ -45,7 +45,7 @@ df = pd.DataFrame(sorted_net_profits.items(),columns=["product_category", "net_p
 print(df)
 import matplotlib.pyplot as plt
 
-plt.figure(figsize=(8, 5))
+plt.figure(figsize=(9, 6))
 
 plt.bar(net_profit_new.keys(), net_profit_new.values())
 
