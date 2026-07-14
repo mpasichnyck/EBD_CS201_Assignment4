@@ -38,4 +38,7 @@ for i in csv_data:
 average_profit=sum(net_profits.values())/len(net_profits)
 net_profit_new={key: value for key, value in net_profits.items() if value>average_profit}
 sorted_net_profits=dict(sorted(net_profit_new.items(), key=lambda x: x[1], reverse=True))
+with open("new_files/top_categories.json", "w", newline="") as file:
+    json.dump(sorted_net_profits, file, indent=4)
+
 
